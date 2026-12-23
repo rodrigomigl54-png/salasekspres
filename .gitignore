@@ -3,3 +3,4 @@ __pycache__/
 reklame/*/izvoz/*.pdf
 reklame/*/izvoz/*.png
 reklame/*/izvoz/*.html
+reklame/*/izvoz/*_150dpi.jpg
