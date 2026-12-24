@@ -1,0 +1,7 @@
+u_*.jpg     - Unsplash (images.unsplash.com), Unsplash licenca: besplatno i za komercijalnu upotrebu, bez obaveznog potpisa autora.
+              u_burger 1568901346375-23c9450c58cd, u_burger2 1571091718767-18b5b1457add, u_burger3 1586190848861-99aa4a171e90,
+              u_pinsa 1574071318508-1cdbab80d002, u_pinsa2 1513104890138-7c749659a591, u_pile 1606728035253-49e8a23146de,
+              u_pile2 1598103442097-8b74394b95c6, u_dorucak 1504754524776-8f4f37790ca0, u_dorucak2 1525351484163-7529414344d8,
+              u_rucak 1555244162-803834f70033, u_vecera 1544025162-d76694265947, u_vecera2 1555939594-58d7cb561ad1,
+              u_pansion 1414235077428-338989a2e8c0, u_steak 1600891964092-4316c288032e, u_pasta 1621996346565-e3dbc646d9a9
+*_tvoja.jpg - isečci sa fotografija vaših ekrana sa menijem

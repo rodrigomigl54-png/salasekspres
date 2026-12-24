@@ -1,0 +1,6 @@
+__pycache__/
+.DS_Store
+reklame/*/izvoz/*.pdf
+reklame/*/izvoz/*.png
+reklame/*/izvoz/*.html
+reklame/*/izvoz/*_150dpi.jpg
