@@ -33,13 +33,17 @@ def verzija(ime, str_html, sev_boja, sev_op=(.55, 1)):
 {N.logo(190, 28, 420)}
 {str_html}
 <div class="abs" style="left:90mm;top:370mm;width:620mm">{V.naslov("#8B5017", 140, font="T", senka="#FFFFFF")}<div class="O" style="text-align:center;font-weight:700;font-size:58mm;letter-spacing:.12em;color:#1C5389;margin-top:6mm">Downstairs</div><div style="text-align:center;font-family:O;font-weight:600;font-size:22mm;letter-spacing:.14em;text-transform:uppercase;color:#63A3E0;margin-top:3mm">Salaš Ekspres · Kopaonik</div></div>
-<div class="abs" style="left:100mm;top:640mm;width:600mm">{V.meni("#4A2709", "#1C5389", "#A9CBEE", "", vel=50, razmak=12, kv_boja="#8B5017", sep_html=SEP, visina=660)}</div>
-{V.sevroni(360, 1318, 3, 80, sev_boja, sev_op[0], sev_op[1])}'''
+<div class="abs" style="left:100mm;top:640mm;width:600mm">{V.meni("#4A2709", "#1C5389", "#A9CBEE", "", vel=50, razmak=12, kv_boja="#8B5017", sep_html=SEP, visina=620)}</div>
+{V.sevroni(360, 1272, 3, 80, sev_boja, sev_op[0], sev_op[1])}
+<div class="abs" style="left:0;top:1382mm;width:800mm;text-align:center">
+ <div style="font-family:O;font-weight:600;font-size:24mm;letter-spacing:.16em;text-transform:uppercase;color:#8B5017">Dostava · Delivery · Livrare</div>
+ <div class="O" style="font-weight:700;font-size:66mm;color:#1C5389;letter-spacing:.03em;margin-top:2mm;display:flex;align-items:center;justify-content:center;gap:9mm">
+  <svg viewBox="0 0 24 24" style="width:46mm;height:46mm"><path fill="#1C5389" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>065 345 0355</div></div>'''
     strana(ime, telo)
 
 if __name__ == "__main__":
     for f in IZVOZ.glob("*"): f.unlink()
-    verzija("A_braon_strelica", strelica(305, 630, 190, 730, "#C78D49", .32, .45), "#C78D49")
-    verzija("B_svetlo_plava_strelica", strelica(305, 630, 190, 730, "#63A3E0", .38, .5), "#63A3E0")
-    verzija("C_plava_jaca_ka_dnu", strelica(305, 630, 190, 730, "#63A3E0", .08, .7), "#63A3E0")
-    verzija("D_plava_sa_belim_obrubom", strelica_obrub(305, 630, 190, 730, "#63A3E0", "#FFFFFF"), "#63A3E0")
+    verzija("A_braon_strelica", strelica(305, 630, 190, 640, "#C78D49", .32, .45), "#C78D49")
+    verzija("B_svetlo_plava_strelica", strelica(305, 630, 190, 640, "#63A3E0", .38, .5), "#63A3E0")
+    verzija("C_plava_jaca_ka_dnu", strelica(305, 630, 190, 640, "#63A3E0", .08, .7), "#63A3E0")
+    verzija("D_plava_sa_belim_obrubom", strelica_obrub(305, 630, 190, 640, "#63A3E0", "#FFFFFF"), "#63A3E0")
