@@ -32,14 +32,14 @@ def verzija(ime, str_html, sev_boja, sev_op=(.55, 1)):
     telo = f'''<div class="nebo"></div>{N.sneg(70, 75, blok=[(60, 330, 740, 1420)])}{N.planine(H, 140, seed=17)}
 {N.logo(190, 28, 420)}
 {str_html}
-<div class="abs" style="left:90mm;top:370mm;width:620mm">{V.naslov("#8B5017", 140, font="T", senka="#FFFFFF", sub="Salaš Ekspres · Kopaonik", sub_boja="#1C5389")}</div>
-<div class="abs" style="left:100mm;top:590mm;width:600mm">{V.meni("#4A2709", "#1C5389", "#A9CBEE", "", vel=50, razmak=12, kv_boja="#8B5017", sep_html=SEP, visina=700)}</div>
+<div class="abs" style="left:90mm;top:370mm;width:620mm">{V.naslov("#8B5017", 140, font="T", senka="#FFFFFF")}<div class="O" style="text-align:center;font-weight:700;font-size:58mm;letter-spacing:.12em;color:#1C5389;margin-top:6mm">Downstairs</div><div style="text-align:center;font-family:O;font-weight:600;font-size:22mm;letter-spacing:.14em;text-transform:uppercase;color:#63A3E0;margin-top:3mm">Salaš Ekspres · Kopaonik</div></div>
+<div class="abs" style="left:100mm;top:640mm;width:600mm">{V.meni("#4A2709", "#1C5389", "#A9CBEE", "", vel=50, razmak=12, kv_boja="#8B5017", sep_html=SEP, visina=660)}</div>
 {V.sevroni(360, 1318, 3, 80, sev_boja, sev_op[0], sev_op[1])}'''
     strana(ime, telo)
 
 if __name__ == "__main__":
     for f in IZVOZ.glob("*"): f.unlink()
-    verzija("A_braon_strelica", strelica(305, 580, 190, 780, "#C78D49", .32, .45), "#C78D49")
-    verzija("B_svetlo_plava_strelica", strelica(305, 580, 190, 780, "#63A3E0", .38, .5), "#63A3E0")
-    verzija("C_plava_jaca_ka_dnu", strelica(305, 580, 190, 780, "#63A3E0", .08, .7), "#63A3E0")
-    verzija("D_plava_sa_belim_obrubom", strelica_obrub(305, 580, 190, 780, "#63A3E0", "#FFFFFF"), "#63A3E0")
+    verzija("A_braon_strelica", strelica(305, 630, 190, 730, "#C78D49", .32, .45), "#C78D49")
+    verzija("B_svetlo_plava_strelica", strelica(305, 630, 190, 730, "#63A3E0", .38, .5), "#63A3E0")
+    verzija("C_plava_jaca_ka_dnu", strelica(305, 630, 190, 730, "#63A3E0", .08, .7), "#63A3E0")
+    verzija("D_plava_sa_belim_obrubom", strelica_obrub(305, 630, 190, 730, "#63A3E0", "#FFFFFF"), "#63A3E0")
