@@ -5,3 +5,9 @@ u_*.jpg     - Unsplash (images.unsplash.com), Unsplash licenca: besplatno i za k
               u_rucak 1555244162-803834f70033, u_vecera 1544025162-d76694265947, u_vecera2 1555939594-58d7cb561ad1,
               u_pansion 1414235077428-338989a2e8c0, u_steak 1600891964092-4316c288032e, u_pasta 1621996346565-e3dbc646d9a9
 *_tvoja.jpg - isečci sa fotografija vaših ekrana sa menijem
+u_pekara.jpg   https://unsplash.com/photos/1509440159596-0249088772ff  (Unsplash licenca)
+u_pekara2.jpg  https://unsplash.com/photos/1555507036-ab1f4038808a   (Unsplash licenca)
+u_kolaci.jpg   https://unsplash.com/photos/1578985545062-69928b1d9587 (Unsplash licenca)
+u_kolaci2.jpg  https://unsplash.com/photos/1551024601-bec78aea704b   (Unsplash licenca)
+u_kolaci3.jpg  https://unsplash.com/photos/1488477181946-6428a0291777 (Unsplash licenca)
+u_kolaci4.jpg  https://unsplash.com/photos/1563729784474-d77dbb933a9e (Unsplash licenca)
