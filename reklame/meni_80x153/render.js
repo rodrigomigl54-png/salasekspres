@@ -1,6 +1,6 @@
 // node render.js [prefiks]  -> izvoz/*.pdf (vektorski, za štampu) i izvoz/*.png (pregled, providna pozadina)
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
-(async()=>{const dir=path.join(__dirname,'izvoz');const dpi=+(process.env.DPI||100);
+(async()=>{const dir=path.join(__dirname,process.env.DIR||'izvoz');const dpi=+(process.env.DPI||100);
 const sve=fs.readdirSync(dir).filter(f=>f.endsWith('.html')&&(!process.argv[2]||f.startsWith(process.argv[2])));
 const b=await chromium.launch();
 for(const f of sve){const ime=f.replace('.html','');const html=fs.readFileSync(path.join(dir,f),'utf8');
