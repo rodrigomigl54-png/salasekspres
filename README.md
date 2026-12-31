@@ -7,8 +7,15 @@ Jedan kod, dve teme, bira se automatski po režimu telefona (`prefers-color-sche
 - **A „Zimska bajka“**: svetli režim
 - **B „Planinska noć“**: tamni režim
 
-Boje i raspored: `public/assets/css/sajt.css` (prvi deo je tema A, blok `@media (prefers-color-scheme:dark)` je tema B).
-Delovi strane samo za jednu temu imaju klasu `samoA` ili `samoB`.
+Boje obe teme su CSS promenljive na vrhu fajla `public/assets/css/sajt.css`.
+
+## Uvodni let
+Skrol na početnoj pomera 96 kadrova drona (`public/assets/let/m` uspravno, `/d` položeno) do lokala, pa ulazi unutra.
+Ko ima isključene animacije vidi mirnu naslovnu sliku.
+Kratak edit za galeriju je `public/assets/video/edit.mp4`, ceo snimak drona je `dron.mp4` (oba bez zvuka).
+
+## Radno vreme
+Na sajtu se prikazuje tek kad se u `podaci.js` upiše tačno vreme i `"potvrdjeno":true`.
 
 ## Gde se šta menja
 | Šta | Fajl |
@@ -16,8 +23,9 @@ Delovi strane samo za jednu temu imaju klasu `samoA` ili `samoB`.
 | Tekstovi SR / EN / RO | `public/assets/js/recnik.js` |
 | Cene, telefon, radno vreme, adresa, meni | `public/assets/js/podaci.js` |
 | Izgled (obe teme), intro | `public/assets/css/sajt.css` |
-| Jezik, sneg, intro, 3D mapa na klik | `public/assets/js/sajt.js` |
+| Jezik, uvodni let, žičara, računanje pansiona, sneg, intro | `public/assets/js/sajt.js` |
 | Raspored strana, zaglavlje, podnožje | `alati/strane.py` |
+| Fotografije | `public/assets/foto/` (po dve veličine: 800 i 1600) |
 | Bedževi sa flajera | `alati/bedzevi.py` |
 | 3D mapa (kopija repoa salas-3D) | `public/mapa-3d/` |
 
