@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salaš Ekspres – 3D mapa Kopaonika</title>
+<meta name="claude:search" content="Interaktivna 3D mapa centra Kopaonika sa označenim restoranom Salaš Ekspres (Food Market) u kompleksu Konaci. Mapa se okreće, zumira i pomera, ima dan, zlatni sat i noć, sneg koji pada i animiranu pešačku rutu od Salaša Kopaonik. Liči na 3D prikaz zimskog ski centra iz vazduha.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1C5389;--blue:#63A3E0;--red:#e2483d;--ink:#1C5389;--panel:rgba(255,255,255,.92)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#f6e3cf;font:15px/1.4 Montserrat,system-ui,sans-serif;color:var(--ink)}
+#c{position:fixed;inset:0;display:block;touch-action:none}
+#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.lb{position:absolute;left:0;top:0;transform-origin:50% 100%;will-change:transform;pointer-events:auto;cursor:pointer}
+.lb .box{background:#fff;border-radius:9px;padding:6px 9px;box-shadow:0 3px 12px rgba(30,40,60,.28);display:flex;flex-direction:column;align-items:center}
+.lb .box img{display:block;height:30px;width:auto}
+.lb .box b{font-size:11px;font-weight:800;letter-spacing:.04em;white-space:nowrap}
+.lb .stem{width:2px;height:26px;background:#fff;margin:0 auto;box-shadow:0 0 3px rgba(0,0,0,.3)}
+.lb .dot{width:10px;height:10px;border-radius:50%;background:var(--navy);border:2px solid #fff;margin:-2px auto 0}
+.lb.v .box{border:2px solid var(--navy);padding:7px 10px 6px}
+.lb.v .box img{height:46px}
+.lb.v .tu{margin-top:4px;background:var(--red);color:#fff;font-weight:800;font-size:12px;letter-spacing:.1em;border-radius:5px;padding:3px 0;width:100%;text-align:center}
+.lb.v .pin{width:34px;margin:2px auto 0;display:block;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.lb.k{pointer-events:none}.lb.k b{display:block;text-align:center;font-weight:800;font-size:13px;letter-spacing:.12em;color:var(--navy);text-shadow:0 0 4px #fff,0 0 8px #fff}
+.lb.k small{display:block;text-align:center;font-weight:700;font-size:10px;color:var(--navy);text-shadow:0 0 4px #fff,0 0 8px #fff}
+header{position:fixed;left:12px;top:12px;right:12px;display:flex;gap:10px;align-items:flex-start;justify-content:space-between;pointer-events:none}
+.brand{pointer-events:auto;background:var(--panel);backdrop-filter:blur(8px);border-radius:14px;padding:8px 14px;box-shadow:0 4px 18px rgba(30,40,60,.18)}
+.brand h1{margin:0;font-size:20px;line-height:1.1;font-weight:800}
+.brand p{margin:2px 0 0;font-size:12px;font-weight:700;opacity:.8}
+.tools{pointer-events:auto;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;max-width:520px}
+button{font:inherit;font-weight:700;font-size:13px;color:var(--navy);background:var(--panel);border:0;border-radius:999px;padding:0 14px;min-height:40px;box-shadow:0 3px 12px rgba(30,40,60,.18);cursor:pointer;backdrop-filter:blur(8px)}
+button[aria-pressed=true]{background:var(--navy);color:#fff}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.info{position:fixed;left:12px;bottom:12px;max-width:430px;background:var(--panel);backdrop-filter:blur(8px);border-radius:16px;padding:12px 16px;box-shadow:0 4px 18px rgba(30,40,60,.2)}
+.info h2{margin:0;font-size:17px;font-weight:800}
+.info .sub{font-size:11px;font-weight:700;letter-spacing:.06em;opacity:.8;margin-bottom:6px}
+.info ol{margin:0;padding:0;list-style:none;font-size:13px;font-weight:600}
+.info li{display:flex;gap:8px;align-items:center;margin:4px 0}
+.info li i{flex:0 0 22px;height:22px;border-radius:50%;background:var(--red);color:#fff;font-style:normal;font-weight:800;font-size:12px;display:grid;place-items:center}
+.info .tel{margin-top:6px;font-weight:800;letter-spacing:.06em}
+.info .hint{margin-top:4px;font-size:11px;opacity:.7}
+#hide{position:absolute;right:8px;top:8px;min-height:30px;padding:0 10px;font-size:12px;box-shadow:none;background:transparent}
+.info.min ol,.info.min .tel,.info.min .hint{display:none}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:#f6e3cf;z-index:9;transition:opacity .6s}
+#load div{text-align:center;font-weight:800;font-size:18px}
+#load small{display:block;font-weight:600;font-size:13px;margin-top:6px}
+#bar{width:220px;height:6px;border-radius:3px;background:#fff;margin:12px auto 0;overflow:hidden}#bar span{display:block;height:100%;width:0;background:var(--red)}
+@media(max-width:640px){.brand h1{font-size:16px}.info{right:12px;max-width:none;padding:10px 12px}.info ol{font-size:12px}.tools{max-width:60vw}button{font-size:12px;padding:0 11px;min-height:38px}}
+@media(prefers-reduced-motion:reduce){.lb.v .pin{animation:none}}
+</style>
+</head>
+<body>
+<div id="load"><div>Učitavam Kopaonik…<small id="lt">0 %</small><div id="bar"><span></span></div></div></div>
+<canvas id="c"></canvas>
+<div id="labels"></div>
+<header>
+ <div class="brand"><h1>Kako do nas?</h1><p>Salaš Ekspres · Food Market</p></div>
+ <div class="tools">
+  <button id="bDay" data-m="day">Dan</button>
+  <button id="bGold" data-m="gold" aria-pressed="true">Zlatni sat</button>
+  <button id="bNight" data-m="night">Noć</button>
+  <button id="bSnow" aria-pressed="true">Sneg</button>
+  <button id="bSpin">Okreći</button>
+  <button id="bTop">Odozgo</button>
+  <button id="bGo">Do nas</button>
+  <button id="bWalk">Prošetaj rutu</button>
+ </div>
+</header>
+<section class="info" id="info">
+ <button id="hide">Sakrij</button>
+ <h2>Trg Josifa Pančića br. 2</h2>
+ <div class="sub">KONACI · SUNČANI VRHOVI · KOPAONIK</div>
+ <ol>
+  <li><i>1</i>Nalazimo se u kompleksu Konaci, kod Oktagon beta</li>
+  <li><i>2</i>Skoro preko puta Woodside Residences</li>
+  <li><i>3</i>Pratite crvenu liniju od Salaša Kopaonik, pored Gorskog hotela – par minuta peške</li>
+ </ol>
+ <div class="tel">TEL: 065 345 0355</div>
+ <div class="hint">Prevuci da okreneš · točkić ili dva prsta za zum · desni klik ili dva prsta za pomeranje</div>
+ <div class="hint">Podaci mape: © OpenStreetMap saradnici, Overture Maps · Teren: Mapzen/AWS Terrain Tiles</div>
+</section>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+{
+const $=id=>document.getElementById(id);
+const lt=$('lt'),bar=$('bar').firstElementChild;
+const prog=(p,t)=>{lt.textContent=t||Math.round(p*100)+' %';bar.style.width=Math.round(p*100)+'%'};
+async function getJSON(url){const r=await fetch(url);const rd=r.body.getReader();const parts=[];let n=0,T=1528901;
+ for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;prog(Math.min(.9,n/T*.9),(n/1e6).toFixed(1)+' MB')}
+ return JSON.parse(await new Blob(parts).text())}
+async function blobURL(u){return URL.createObjectURL(await (await fetch(u)).blob())}
+const [S,gURL,...imgs]=await Promise.all([getJSON('scene.json'),blobURL('ground.jpg'),...['salas_t.svg','logo_gorski.png','logo_woodside.png','logo_pubko.png','logo_salaskop.png'].map(blobURL)]);
+const [LS,LG,LW,LP,LK]=imgs;
+prog(.95,'Gradim scenu…');
+
+const canvas=$('c');
+const R=new THREE.WebGLRenderer({canvas,antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(innerWidth,innerHeight);
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.outputColorSpace=THREE.SRGBColorSpace;R.toneMapping=THREE.ACESFilmicToneMapping;
+const sc=new THREE.Scene();sc.fog=new THREE.Fog(0xf6e3cf,900,2200);
+const cam=new THREE.PerspectiveCamera(38,innerWidth/innerHeight,3,5000);
+const {HX,HY,ER,NX,NY,E}=S;const EX=1.3;
+const el=(x,y)=>{const c=(x+HX)/ER,r=(HY-y)/ER;const c0=Math.max(0,Math.min(NX-2,Math.floor(c))),r0=Math.max(0,Math.min(NY-2,Math.floor(r)));const fx=c-c0,fy=r-r0;
+ const a=E[r0*NX+c0],b=E[r0*NX+c0+1],cc=E[(r0+1)*NX+c0],d=E[(r0+1)*NX+c0+1];return((a*(1-fx)+b*fx)*(1-fy)+(cc*(1-fx)+d*fx)*fy)*EX};
+const W=(x,y,h=0)=>new THREE.Vector3(x,el(x,y)+h,-y);
+
+// terrain
+const tg=new THREE.PlaneGeometry(2*HX,2*HY,NX-1,NY-1);tg.rotateX(-Math.PI/2);
+const pa=tg.attributes.position;for(let i=0;i<pa.count;i++)pa.setY(i,E[i]*EX);tg.computeVertexNormals();
+const tex=await new THREE.TextureLoader().loadAsync(gURL);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=R.capabilities.getMaxAnisotropy();
+const terr=new THREE.Mesh(tg,new THREE.MeshStandardMaterial({map:tex,roughness:.95}));terr.receiveShadow=true;sc.add(terr);
+// snowy surroundings
+const outer=new THREE.Mesh(new THREE.RingGeometry(Math.hypot(HX,HY)*0.98,6000,64,1),new THREE.MeshStandardMaterial({color:0xeef3f9,roughness:1}));
+outer.rotation.x=-Math.PI/2;outer.position.y=-2;sc.add(outer);
+const edge=new THREE.Mesh(new THREE.PlaneGeometry(2*HX+4000,2*HY+4000),new THREE.MeshStandardMaterial({color:0xeef3f9,roughness:1}));
+edge.rotation.x=-Math.PI/2;edge.position.y=-3;sc.add(edge);sc.remove(outer);
+
+// lights
+const hemi=new THREE.HemisphereLight(0xd4e2ff,0x6d7484,.9);sc.add(hemi);
+const sun=new THREE.DirectionalLight(0xffd09a,3.2);sun.castShadow=true;
+const big=Math.min(4096,R.capabilities.maxTextureSize);sun.shadow.mapSize.set(big,big);
+Object.assign(sun.shadow.camera,{left:-560,right:560,top:560,bottom:-560,near:10,far:1600});sun.shadow.bias=-.0004;sun.shadow.normalBias=.6;
+sc.add(sun);sc.add(sun.target);
+
+// facades
+const cv=(f)=>{const c=document.createElement('canvas');c.width=c.height=128;f(c.getContext('2d'));const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t};
+const emis=cv(g=>{g.fillStyle='#000';g.fillRect(0,0,128,128);g.fillStyle='#ffb85a';g.fillRect(34,40,60,56)});
+const PAL=[['#c99b6b','#3d4a5c'],['#d9c3a2','#3a4757'],['#b07a4c','#36404d'],['#e3d6c3','#3f4b5b']];
+const walls=PAL.map(([b,w])=>new THREE.MeshStandardMaterial({roughness:.85,emissiveMap:emis,emissive:0xffffff,emissiveIntensity:0,map:cv(g=>{g.fillStyle=b;g.fillRect(0,0,128,128);g.fillStyle='rgba(0,0,0,.06)';for(let y=0;y<128;y+=8)g.fillRect(0,y,128,1);g.fillStyle=w;g.fillRect(34,40,60,56);g.fillStyle='rgba(255,255,255,.25)';g.fillRect(34,40,60,6);g.fillStyle='rgba(255,255,255,.85)';g.fillRect(28,96,72,6);g.fillStyle='rgba(60,40,25,.55)';g.fillRect(28,102,72,4)})}));
+const roof=new THREE.MeshStandardMaterial({color:0xfbfdff,roughness:.9});
+const geos=[[],[],[],[]],caps=[];
+S.B.forEach((b,i)=>{const sh=new THREE.Shape(b.o.map(p=>new THREE.Vector2(p[0],p[1])));for(const h of b.h)sh.holes.push(new THREE.Path(h.map(p=>new THREE.Vector2(p[0],p[1]))));
+ const g=new THREE.ExtrudeGeometry(sh,{depth:b.ht,bevelEnabled:false});const uv=g.attributes.uv,n=g.attributes.normal;
+ for(let k=0;k<uv.count;k++)if(Math.abs(n.getZ(k))<.5)uv.setXY(k,uv.getX(k)/4.2,uv.getY(k)/3.1);
+ g.rotateX(-Math.PI/2);g.translate(0,b.z*EX-1.5,0);geos[i%4].push(g);
+ const c=new THREE.ExtrudeGeometry(sh,{depth:.9,bevelEnabled:true,bevelThickness:.5,bevelSize:.7,bevelSegments:2});c.rotateX(-Math.PI/2);c.translate(0,b.z*EX-1.5+b.ht,0);caps.push(c)});
+geos.forEach((gs,i)=>{const m=new THREE.Mesh(mergeGeometries(gs,true),[roof,walls[i]]);m.castShadow=m.receiveShadow=true;sc.add(m)});
+{const m=new THREE.Mesh(mergeGeometries(caps),roof);m.castShadow=m.receiveShadow=true;sc.add(m)}
+
+// trees
+function tier(r,h,y){const g=new THREE.ConeGeometry(r,h,9,1).toNonIndexed();g.translate(0,y+h/2,0);const c=[],p=g.attributes.position;
+ for(let i=0;i<p.count;i++){const t=(p.getY(i)-y)/h,s=Math.max(0,Math.min(1,(t-.15)*1.25)),k=.08+.62*s*s;c.push(.05*(1-k)+.93*k,.19*(1-k)+.96*k,.11*(1-k)+k)}
+ g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));g.deleteAttribute('uv');return g}
+const tr=new THREE.CylinderGeometry(.25,.35,2,6).toNonIndexed();tr.translate(0,1,0);tr.deleteAttribute('uv');
+tr.setAttribute('color',new THREE.Float32BufferAttribute(new Array(tr.attributes.position.count).fill([.25,.16,.1]).flat(),3));
+const tG=mergeGeometries([tr,tier(3,5,1.5),tier(2.3,4.2,4.4),tier(1.5,3.6,7.2)]);tG.scale(1,1.15,1);
+const trees=new THREE.InstancedMesh(tG,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.9,flatShading:true}),S.T.length);
+trees.castShadow=trees.receiveShadow=true;
+{const M=new THREE.Matrix4(),q=new THREE.Quaternion(),v=new THREE.Vector3(),s=new THREE.Vector3(),up=new THREE.Vector3(0,1,0);
+ S.T.forEach((t,i)=>{q.setFromAxisAngle(up,i*1.7);s.set(t[3],t[3]*(.9+.25*((i*7919)%13)/13),t[3]);v.set(t[0],t[2]*EX-.3,-t[1]);M.compose(v,q,s);trees.setMatrixAt(i,M)})}
+sc.add(trees);
+
+// route (real walking path from Salaš Kopaonik to Salaš Ekspres)
+const RT=[[210.2,-104.1],[181.4,-97.2],[180.1,-96.9],[160.7,-90.6],[140,-85],[116,-83.8],[111.6,-84.8],[93.9,-88.4],[76.8,-91.9],[53.6,-97],[36,-106],[25.6,-98.8],[13.4,-89.5],[9.5,-71.8],[6,-52.5],[5.4,-44],[6.7,-31.4],[-35.3,-40.2],[-37.5,-33],[-36,-28]];
+const curve=new THREE.CatmullRomCurve3(RT.map(p=>W(p[0],p[1],.9)),false,'centripetal',.2);
+const RL=curve.getLength(),N=Math.floor(RL/4);
+const routeMat=new THREE.MeshBasicMaterial({color:0xe2483d});
+sc.add(new THREE.Mesh(new THREE.TubeGeometry(curve,N*3,1.6,8,false),new THREE.MeshBasicMaterial({color:0xffffff})));
+{const segs=[];for(let i=0;i<N;i++){const a=i/N,b=(i+.55)/N;segs.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([curve.getPointAt(a),curve.getPointAt((a+b)/2),curve.getPointAt(b)]),4,1.8,8,false))}
+ const m=new THREE.Mesh(mergeGeometries(segs),routeMat);m.position.y=.25;sc.add(m)}
+const walker=new THREE.Mesh(new THREE.SphereGeometry(2.6,20,14),new THREE.MeshBasicMaterial({color:0xffd23f}));
+const halo=new THREE.Mesh(new THREE.SphereGeometry(5,20,14),new THREE.MeshBasicMaterial({color:0xffd23f,transparent:true,opacity:.3,depthWrite:false}));
+walker.add(halo);sc.add(walker);
+
+// snow
+const SN=5000,sp=new Float32Array(SN*3),sv=new Float32Array(SN);
+for(let i=0;i<SN;i++){sp[i*3]=(Math.random()-.5)*900;sp[i*3+1]=Math.random()*320;sp[i*3+2]=(Math.random()-.5)*900;sv[i]=6+Math.random()*10}
+const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(sp,3));
+const flake=cv(g=>{const r=g.createRadialGradient(64,64,0,64,64,64);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.4,'rgba(255,255,255,.8)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,128,128)});
+const snow=new THREE.Points(sg,new THREE.PointsMaterial({size:2.4,map:flake,transparent:true,depthWrite:false,fog:true}));sc.add(snow);
+
+// labels
+const LB=[
+ {k:'v',x:-36,y:-28,h:24,html:`<div class="box"><img src="${LS}" alt="Salaš Ekspres"><div class="tu">TU SMO!</div></div><svg class="pin" viewBox="0 0 30 40"><path d="M15 39C15 39 2 23.5 2 14.5A13 13 0 0 1 28 14.5C28 23.5 15 39 15 39Z" fill="#e2483d" stroke="#fff" stroke-width="2.2"/><circle cx="15" cy="14.5" r="5.2" fill="#fff"/></svg>`},
+ {k:'g',x:-22,y:-89,h:20,html:`<div class="box"><img src="${LG}" alt="Gorski Hotel & Spa" style="height:22px"></div><div class="stem"></div><div class="dot"></div>`},
+ {k:'g',x:-77,y:-12,h:20,html:`<div class="box"><img src="${LW}" alt="Woodside Residences"></div><div class="stem"></div><div class="dot"></div>`},
+ {k:'g',x:23.5,y:33.4,h:24,html:`<div class="box"><img src="${LP}" alt="Pub & Ko"></div><div class="stem"></div><div class="dot"></div>`},
+ {k:'g',x:202.6,y:-86.8,h:22,html:`<div class="box"><img src="${LK}" alt="Salaš Kopaonik" style="height:40px"></div><div class="stem"></div><div class="dot"></div>`},
+ {k:'k',x:-6,y:70,h:2,html:`<b>KONACI</b><small>Trg Josifa Pančića</small>`}];
+const box=$('labels');
+LB.forEach(l=>{const d=document.createElement('div');d.className='lb '+l.k;d.innerHTML=l.html;box.appendChild(d);l.el=d;l.p=W(l.x,l.y,l.h);
+ d.addEventListener('click',()=>fly(l.p.clone(),l.k==='v'?160:200))});
+const tmp=new THREE.Vector3();
+function placeLabels(){const w=innerWidth,h=innerHeight,dist=cam.position.distanceTo(ctl.target);
+ for(const l of LB){tmp.copy(l.p).project(cam);const vis=tmp.z<1&&tmp.z>-1;const x=(tmp.x+1)/2*w,y=(1-tmp.y)/2*h;
+  const s=Math.max(.5,Math.min(1.05,480/cam.position.distanceTo(l.p)));
+  l.el.style.display=vis?'':'none';l.el.style.transform=`translate(${x}px,${y}px) translate(-50%,-100%) scale(${s})`;l.el.style.zIndex=Math.round(5000-tmp.z*4000)}}
+
+// controls
+const ctl=new OrbitControls(cam,canvas);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.maxPolarAngle=1.42;ctl.minDistance=60;ctl.maxDistance=1300;
+ctl.target.copy(W(40,-20));cam.position.copy(ctl.target).add(new THREE.Vector3(-160,520,520));
+ctl.addEventListener('change',()=>{});
+const clampT=()=>{ctl.target.x=Math.max(-HX+40,Math.min(HX-40,ctl.target.x));ctl.target.z=Math.max(-HY+40,Math.min(HY-40,ctl.target.z))};
+
+// fly-to
+let anim=null;
+function fly(target,dist,dir){const off=dir||cam.position.clone().sub(ctl.target).normalize();
+ const from={t:ctl.target.clone(),p:cam.position.clone()},to={t:target,p:target.clone().add(off.multiplyScalar(dist))};
+ anim={t0:performance.now(),d:1600,from,to,walk:false}}
+const ease=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
+
+// modes
+const MODES={
+ day:{bg:'#e4eef8',hc:'#d6e6ff',hg:'#7d8796',hi:.85,sc:'#fff1dc',si:3.4,sp:[-320,240,200],exp:1,win:0},
+ gold:{bg:'#f6e3cf',hc:'#d4e2ff',hg:'#6d7484',hi:.9,sc:'#ffd09a',si:3.2,sp:[-380,150,60],exp:.95,win:0},
+ night:{bg:'#22355d',hc:'#9fb8ea',hg:'#34405c',hi:1.35,sc:'#b5c9ff',si:1.1,sp:[-200,300,-200],exp:1.08,win:1.8}};
+function setMode(m){const o=MODES[m];sc.background=new THREE.Color(o.bg);sc.fog.color.set(o.bg);document.body.style.background=o.bg;
+ hemi.color.set(o.hc);hemi.groundColor.set(o.hg);hemi.intensity=o.hi;sun.color.set(o.sc);sun.intensity=o.si;sun.position.set(...o.sp);
+ R.toneMappingExposure=o.exp;walls.forEach(w=>w.emissiveIntensity=o.win);edge.material.color.set(m==='night'?'#5b6c92':m==='gold'?'#f1e3d3':'#eef3f9');
+ routeMat.color.set(m==='night'?'#ffcf3a':'#e2483d');
+ document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m))}
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+setMode('gold');
+
+const tog=(b,v)=>{b.setAttribute('aria-pressed',v);return v};
+$('bSnow').onclick=e=>{snow.visible=tog(e.currentTarget,!snow.visible)};
+$('bSpin').onclick=e=>{ctl.autoRotate=tog(e.currentTarget,!ctl.autoRotate);ctl.autoRotateSpeed=.8};
+$('bTop').onclick=()=>fly(W(62,-10),1050,new THREE.Vector3(0,1,.02).normalize());
+$('bGo').onclick=()=>fly(LB[0].p.clone(),170,new THREE.Vector3(-.35,.75,.55).normalize());
+let walkT=-1;
+$('bWalk').onclick=()=>{walkT=0;anim=null;ctl.autoRotate=false;$('bSpin').setAttribute('aria-pressed',false)};
+$('hide').onclick=e=>{const i=$('info');i.classList.toggle('min');e.currentTarget.textContent=i.classList.contains('min')?'Uputstvo':'Sakrij'};
+
+addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();R.setSize(innerWidth,innerHeight)});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let last=performance.now(),wt=0;
+function frame(now){const dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
+ if(anim){const k=Math.min(1,(now-anim.t0)/anim.d),e=ease(k);ctl.target.lerpVectors(anim.from.t,anim.to.t,e);cam.position.lerpVectors(anim.from.p,anim.to.p,e);if(k>=1)anim=null}
+ if(walkT>=0){walkT+=dt/14;const u=Math.min(1,walkT),p=curve.getPointAt(u),ah=curve.getPointAt(Math.max(0,u-.06));
+  const back=p.clone().sub(curve.getPointAt(Math.min(1,u+.02))).setY(0).normalize();
+  ctl.target.lerp(p,.08);cam.position.lerp(p.clone().add(back.multiplyScalar(110)).add(new THREE.Vector3(0,90,0)),.05);
+  walker.position.copy(p).y+=3;if(u>=1){walkT=-1;fly(LB[0].p.clone(),170,new THREE.Vector3(-.35,.75,.55).normalize())}}
+ else{wt=((wt+dt/(reduce?1e9:12))%1+1)%1;walker.position.copy(curve.getPointAt(wt)).y+=3}
+ halo.scale.setScalar(1+.25*Math.sin(now/250));
+ if(snow.visible&&!reduce){const a=sg.attributes.position.array,c=ctl.target;for(let i=0;i<SN;i++){a[i*3+1]-=sv[i]*dt;a[i*3]+=Math.sin(now/1500+i)*dt*1.5;
+  if(a[i*3+1]<c.y-20){a[i*3+1]=c.y+300;a[i*3]=c.x+(Math.random()-.5)*900;a[i*3+2]=c.z+(Math.random()-.5)*900}}sg.attributes.position.needsUpdate=true}
+ clampT();ctl.update();sun.target.position.copy(ctl.target);sun.position.copy(ctl.target).add(new THREE.Vector3(...(MODES[document.querySelector('[data-m][aria-pressed=true]').dataset.m].sp)));
+ R.render(sc,cam);placeLabels();requestAnimationFrame(frame)}
+{const a=sg.attributes.position.array;for(let i=0;i<SN;i++){a[i*3]+=ctl.target.x;a[i*3+2]+=ctl.target.z;a[i*3+1]+=ctl.target.y}}
+prog(1,'Spremno');
+requestAnimationFrame(frame);
+const L=$('load');L.style.opacity=0;setTimeout(()=>L.remove(),700);
+fly(W(40,-30),520,new THREE.Vector3(-.25,.78,.58).normalize());
+}
+</script>
+</body>
+</html>
