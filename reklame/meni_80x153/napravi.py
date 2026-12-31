@@ -201,7 +201,7 @@ def ledene_table(v):
 {logo(40, 40, 330)}
 <div class="abs" style="left:390mm;top:60mm;width:370mm;text-align:center">
  <div class="O" style="font-weight:700"><span class="fit" data-max="150" style="font-size:100mm">{a}</span></div>
- <div class="O" style="font-weight:700;color:#8B5017"><span class="fit" data-max="150" style="font-size:100mm">{b}</span></div></div>
+ <div class="O" style="font-weight:700;color:#8B5017"><span class="fit" data-max="{112 if v == "svedski_sto" else 150}" style="font-size:100mm">{b}</span></div></div>
 <div class="abs" style="left:50mm;top:300mm;width:700mm;height:130mm;border-radius:22mm;background:#fff;box-shadow:0 0 0 2.4mm #A9CBEE;display:flex;align-items:center;justify-content:space-around">
  {"".join(f'<div style="text-align:center"><div style="font-size:22mm;font-weight:800;letter-spacing:.06em;text-transform:uppercase">{n}</div><div class="O" style="font-size:64mm;font-weight:700;color:#8B5017">{cena(c,"€")}</div></div>' for n, c in PANS)}</div>
 {t}'''
