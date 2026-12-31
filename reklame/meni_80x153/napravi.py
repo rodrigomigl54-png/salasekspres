@@ -20,7 +20,7 @@ W, H = 800, 1530
 NASLOV = {"all_you_can_eat": ("All you", "can eat"), "svedski_sto": ("Švedski", "sto")}
 SVEDSKI = [("Doručak", "850", "u_dorucak", "50% 50%"), ("Ručak", "1.800", "u_rucak", "35% 60%"), ("Večera", "1.800", "u_vecera2", "50% 40%")]
 GLAVNO = [("Pinsa", None, "u_pinsa", "55% 55%"), ("Grill pile celo", "3.500", "u_pile", "45% 50%")]
-SLATKO = [("Pekara", "u_pekara2", "50% 60%"), ("Kolači Stamenković", "u_kolaci", "50% 55%")]
+SLATKO = [("Pekara", "u_pekara2", "50% 60%"), ("Kolači Stamevski", "u_kolaci", "50% 55%")]
 PANS = [("Pansion", "35"), ("Polupansion", "24")]
 
 def ft(ime): return (FOTO / f"{ime}.jpg").as_uri()
@@ -141,7 +141,7 @@ box-shadow:0 6mm 18mm rgba(28,83,137,.18),inset 0 0 0 2.4mm #fff,inset 0 0 0 4mm
             + '<div class="sek" style="margin-top:8mm">Sa roštilja i iz peći</div>'
             + "".join(red(n, c) for n, c, *_ in GLAVNO)
             + '<div class="sek" style="margin-top:8mm">Slatko i sveže</div>'
-            + '<div style="font-size:36mm;font-weight:800;text-align:center;line-height:1.3">Pekara &nbsp;·&nbsp; <span style="color:#8B5017">Kolači Stamenković</span></div>')
+            + '<div style="font-size:36mm;font-weight:800;text-align:center;line-height:1.3">Pekara &nbsp;·&nbsp; <span style="color:#8B5017">Kolači Stamevski</span></div>')
     pans = "".join(f'<div class="pil"><div style="font-size:24mm;font-weight:700;opacity:.85">{n}</div><div class="O" style="font-size:68mm;font-weight:700;margin-top:2mm">{cena(c,"€")}</div></div>' for n, c in PANS)
     telo = f'''<div class="nebo"></div>{sneg(4, 60, blok=[(40, 36, 760, 1354)])}{planine(H, 200)}
 <div class="k"></div>{snezna_kapa(70, 22, 660, 40, 3)}
@@ -163,7 +163,7 @@ def foto_krugovi(v):
         cc = f'<div class="p">{cena(c, val)}</div>' if c is not False else ""
         return f'<div class="r"><div class="f" style="background-image:url({ft(img)});background-position:{poz}"></div><div><div class="n">{n}</div>{f"<div class=mal>{mal}</div>" if mal else ""}{cc}</div></div>'
     kol1 = "".join(r(n, c, i, p) for n, c, i, p in SVEDSKI)
-    kol2 = "".join(r(n, c, i, p) for n, c, i, p in GLAVNO) + r("Pekara &amp; kolači", False, "u_pekara2", "50% 60%", "Kolači Stamenković")
+    kol2 = "".join(r(n, c, i, p) for n, c, i, p in GLAVNO) + r("Pekara &amp; kolači", False, "u_pekara2", "50% 60%", "Kolači Stamevski")
     a, b = NASLOV[v]
     telo = f'''<div class="nebo"></div>{sneg(9, 70, blok=[(0, 300, 800, 430), (60, 470, 760, 1440)])}{planine(H, 150, seed=2)}
 {logo(185, 30, 430)}
@@ -195,7 +195,7 @@ def ledene_table(v):
     y += 250 + g
     t += tab(x1, y, w2, 250, "Pinsa", "1.190–1.490", "u_pinsa", "55% 55%", sz=36, csz=35) + tab(x1 + w2 + g, y, w2, 250, "Grill pile", "3.500", "u_pile", "45% 50%", sz=34)
     y += 250 + g
-    t += tab(x1, y, w2, 200, "Pekara", False, "u_pekara2", "50% 60%", 70) + tab(x1 + w2 + g, y, w2, 200, "Kolači Stamenković", False, "u_kolaci", "50% 55%", 70, 25)
+    t += tab(x1, y, w2, 200, "Pekara", False, "u_pekara2", "50% 60%", 70) + tab(x1 + w2 + g, y, w2, 200, "Kolači Stamevski", False, "u_kolaci", "50% 55%", 70, 25)
     a, b = NASLOV[v]
     telo = f'''<div class="nebo"></div>{sneg(21, 60, blok=[(30, 450, 770, 1300)])}{planine(H, 140, seed=5)}
 {logo(40, 40, 330)}
@@ -215,7 +215,7 @@ def velika_slova(v):
     fot = lambda img, poz, x, y, d, r: (f'<div class="abs ph" style="left:{x}mm;top:{y}mm;width:{d}mm;height:{d}mm;border-radius:50%;background-image:url({ft(img)});'
                                         f'background-position:{poz};transform:rotate({r}deg);box-shadow:0 0 0 6mm #fff,0 8mm 20mm rgba(28,83,137,.3)"></div>')
     red = lambda n, c, val="din": f'<div class="m"><span>{n}</span><span class="c">{cena(c, val) if c is not False else ""}</span></div>'
-    meni = "".join(red(n, c) for n, c, *_ in SVEDSKI + GLAVNO) + red("Pekara · Kolači Stamenković", False)
+    meni = "".join(red(n, c) for n, c, *_ in SVEDSKI + GLAVNO) + red("Pekara · Kolači Stamevski", False)
     telo = f'''<div class="nebo"></div>{sneg(33, 70, blok=[(40, 220, 760, 1440)])}{planine(H, 130, seed=9)}
 {logo(230, 30, 340)}
 <div class="abs" style="left:30mm;top:250mm;width:740mm">
@@ -247,7 +247,7 @@ box-shadow:0 10mm 30mm rgba(28,83,137,.28);transform:rotate(-1.5deg)}
  {"".join(l(n, c) for n, c, *_ in SVEDSKI)}
  <div class="cr"></div>
  {"".join(l(n, c) for n, c, *_ in GLAVNO)}
- {l("Pekara", False)}{l("Kolači Stamenković", False)}
+ {l("Pekara", False)}{l("Kolači Stamevski", False)}
  <div class="cr"></div>
  {"".join(l(n, c, "€") for n, c in PANS)}
  <div class="cr"></div>

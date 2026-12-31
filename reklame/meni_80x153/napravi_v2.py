@@ -14,7 +14,7 @@ W, H = N.W, N.H
 SEK = [
     [("Doručak", "850", "din"), ("Ručak", "1.800", "din"), ("Večera", "1.800", "din")],
     [("Pinsa", "1.190–1.490", "din"), ("Grill pile celo", "3.500", "din")],
-    [("Pekara", None, None), ("Kolači Stamenković", None, None)],
+    [("Pekara", None, None), ("Kolači Stamevski", None, None)],
     [("Pansion", "35", "€"), ("Polupansion", "24", "€")],
 ]
 
