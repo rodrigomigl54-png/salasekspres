@@ -182,8 +182,8 @@ def ledene_table(v):
 .t .tr{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,#2266A6,#1C5389);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 14mm}
 .t .nm{font-family:O;font-weight:700;text-transform:uppercase;font-size:40mm;letter-spacing:.02em}
 .t .pr{font-family:O;font-weight:700;font-size:48mm;color:#F1D29F}"""
-    def tab(x, y, w, h, n, c, img, poz, trh=78, sz=None):
-        pr = f'<span class="pr">{cena(c)}</span>' if c is not False else ""
+    def tab(x, y, w, h, n, c, img, poz, trh=78, sz=None, csz=48):
+        pr = f'<span class="pr" style="font-size:{csz}mm;white-space:nowrap">{cena(c)}</span>' if c is not False else ""
         st = f"font-size:{sz}mm" if sz else ""
         return (f'<div class="t abs" style="left:{x}mm;top:{y}mm;width:{w}mm;height:{h}mm"><div class="ph" style="height:{h-trh}mm;background-image:url({ft(img)});background-position:{poz}"></div>'
                 f'<div class="tr" style="height:{trh}mm"><span class="nm" style="{st}">{n}</span>{pr}</div></div>')
@@ -193,7 +193,7 @@ def ledene_table(v):
     y += 250 + g
     t += tab(x1, y, w2, 250, "Ručak", "1.800", "u_rucak", "35% 60%", sz=36) + tab(x1 + w2 + g, y, w2, 250, "Večera", "1.800", "u_vecera2", "50% 40%", sz=36)
     y += 250 + g
-    t += tab(x1, y, w2, 250, "Pinsa", None, "u_pinsa", "55% 55%", sz=36) + tab(x1 + w2 + g, y, w2, 250, "Grill pile", "3.500", "u_pile", "45% 50%", sz=34)
+    t += tab(x1, y, w2, 250, "Pinsa", "1.190–1.490", "u_pinsa", "55% 55%", sz=36, csz=35) + tab(x1 + w2 + g, y, w2, 250, "Grill pile", "3.500", "u_pile", "45% 50%", sz=34)
     y += 250 + g
     t += tab(x1, y, w2, 200, "Pekara", False, "u_pekara2", "50% 60%", 70) + tab(x1 + w2 + g, y, w2, 200, "Kolači Stamenković", False, "u_kolaci", "50% 55%", 70, 25)
     a, b = NASLOV[v]
